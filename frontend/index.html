@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXORA – make your whole online self in one place</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0a1f;--ink:#f6f1ff;--mut:#a99fc8;--card:#1a1333;--line:#3a2d63;--a1:#a78bff;--a2:#ff6bb5;--a3:#c8ff5a;--on:#0e0a1f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#fbf6ff;--ink:#1d1633;--mut:#6b6385;--card:#fff;--line:#e0d3f7;--a1:#9a7bff;--a2:#ff6bb5;--a3:#ffe066;--on:#1d1633}}
+:root[data-theme=dream]{color-scheme:light;--bg:#fbf6ff;--ink:#1d1633;--mut:#6b6385;--card:#fff;--line:#e0d3f7;--a1:#9a7bff;--a2:#ff6bb5;--a3:#ffe066;--on:#1d1633}
+:root[data-theme=y2k]{color-scheme:light;--bg:#e8f6ff;--ink:#0b2a4a;--mut:#4d6b8a;--card:#fff;--line:#bfe0f7;--a1:#3fa9ff;--a2:#ff3fd0;--a3:#c8ff3d;--on:#0b2a4a}
+:root[data-theme=matcha]{color-scheme:light;--bg:#f3f5e8;--ink:#26301c;--mut:#667257;--card:#fffff7;--line:#d3dab8;--a1:#8fc25a;--a2:#f29a7a;--a3:#f7e08e;--on:#26301c}
+:root[data-theme=neon]{color-scheme:dark;--bg:#0e0a1f;--ink:#f6f1ff;--mut:#a99fc8;--card:#1a1333;--line:#3a2d63;--a1:#a78bff;--a2:#ff6bb5;--a3:#c8ff5a;--on:#0e0a1f}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Figtree,system-ui,sans-serif;transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.02;margin:0;letter-spacing:-.03em}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--a3);outline-offset:3px}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;left:0;top:0;pointer-events:none;z-index:0;background:radial-gradient(circle,var(--a1),transparent 65%);opacity:.22;transform:translate(-50%,-50%);transition:opacity .3s}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:var(--a2);top:-80px;right:-80px}
+.b2{width:340px;height:340px;background:var(--a1);bottom:-60px;left:-60px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.2)}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:10px}
+.logo{font:800 1.6rem "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;text-decoration:none}
+.logo i{font-style:normal;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-block;border:2px solid var(--ink);cursor:pointer;font:600 1rem Figtree,sans-serif;padding:12px 24px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;transition:transform .15s,box-shadow .2s;will-change:transform}
+.btn:hover{box-shadow:0 0 0 5px color-mix(in srgb,var(--a2) 45%,transparent),4px 4px 0 var(--a2)}
+.btn:active{transform:scale(.95)!important}
+.btn.soft{background:transparent;color:var(--ink)}
+.btn.sm{padding:8px 18px;font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:30px 0 60px}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800}
+.grad{background:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--a3));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.hero p{font-size:1.15rem;color:var(--mut);max-width:34ch;margin:20px 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.chips small{display:block;color:var(--mut);margin:30px 0 10px}
+.chip{border:2px solid var(--line);background:var(--card);padding:8px 16px;border-radius:99px;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .15s,border-color .2s}
+.chip:hover{transform:translateY(-3px) rotate(-2deg);border-color:var(--a2)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--a3);color:var(--on)}
+.stage{position:relative;min-height:440px;perspective:900px}
+.sheet{position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:22px;box-shadow:8px 8px 0 var(--a1);transition:transform .2s ease-out}
+.resume{width:78%;left:0;top:14px;z-index:2;animation:fl 6s ease-in-out infinite}
+.note{width:54%;right:0;bottom:10px;background:var(--a3);color:var(--on);box-shadow:8px 8px 0 var(--a2);z-index:3;animation:fl 7s ease-in-out infinite reverse}
+@keyframes fl{50%{translate:0 -12px}}
+.av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a3));margin-bottom:12px}
+.sheet h3{font-size:1.4rem;outline:none}
+.sheet small{color:var(--mut)}.note small{color:inherit;opacity:.8}
+.bar{height:9px;border-radius:9px;background:var(--line);margin:9px 0}.bar.c{background:var(--a1)}.bar.s{width:60%}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tags b{font-size:.78rem;padding:4px 11px;border-radius:99px;background:var(--a2);color:var(--on);font-weight:600}
+.sticker{position:absolute;right:6%;top:-6px;z-index:4;width:88px;height:88px;border-radius:50%;background:var(--a2);color:var(--on);display:grid;place-items:center;text-align:center;font:800 .8rem/1.1 "Bricolage Grotesque",sans-serif;border:2px solid var(--ink);animation:spin 14s linear infinite;cursor:pointer}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marq{overflow:hidden;border-block:2px solid var(--line);padding:14px 0;margin:10px 0;white-space:nowrap;font:800 1.5rem "Bricolage Grotesque",sans-serif}
+.marq div{display:inline-block;animation:mq 26s linear infinite}
+.marq span{margin-right:28px;color:var(--mut)}.marq span:nth-child(3n){color:var(--a2)}.marq span:nth-child(3n+1){color:var(--a1)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:64px 0}
+.head{max-width:620px;margin-bottom:34px}
+.head h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
+.head p{color:var(--mut);margin:12px 0 0}
+.board{columns:3 260px;column-gap:18px}
+.pin{break-inside:avoid;margin:0 0 18px;border-radius:24px;padding:24px;border:2px solid var(--ink);background:var(--card);cursor:pointer;display:block;width:100%;text-align:left;position:relative;transition:transform .2s ease-out,box-shadow .2s;transform-style:preserve-3d}
+.pin:hover{box-shadow:8px 8px 0 var(--a2)}
+.pin h3{font-size:1.35rem;margin:10px 0 6px}
+.pin p{margin:0;opacity:.8;font-size:.95rem}
+.pin .em{display:block;font-size:2.2rem;transition:transform .3s}
+.pin:hover .em{transform:scale(1.35) rotate(-12deg)}
+.pin .go{position:absolute;right:18px;bottom:14px;font-weight:600;font-size:.85rem;opacity:0;transform:translateX(-8px);transition:.2s}
+.pin:hover .go{opacity:1;transform:none}
+.t1{background:var(--a1);color:var(--on);min-height:260px}.t2{background:var(--a3);color:var(--on)}.t3{background:var(--a2);color:var(--on);min-height:210px}.t4{min-height:290px}
+.pro{display:inline-block;font-size:.7rem;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--ink);color:var(--bg);vertical-align:middle}
+.bill{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:var(--card);border:2px solid var(--ink);margin-bottom:34px;flex-wrap:wrap}
+.bill button{border:0;background:none;font-weight:600;font-size:.95rem;padding:9px 20px;border-radius:99px;cursor:pointer;transition:background .2s}
+.bill button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.save{font-size:.7rem;background:var(--a3);color:var(--on);padding:2px 8px;border-radius:99px;margin-left:6px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.plan{border:2px solid var(--ink);border-radius:28px;padding:28px;background:var(--card);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:10px 10px 0 var(--a1)}
+.plan.hot{background:var(--a1);color:var(--on);box-shadow:8px 8px 0 var(--a2)}
+.plan h3{font-size:1.6rem}
+.price{font:800 3rem/1 "Bricolage Grotesque",sans-serif;margin:16px 0 4px;letter-spacing:-.04em}
+.price small{font:400 1rem Figtree,sans-serif;letter-spacing:0}
+.bn{font-size:.88rem;opacity:.75;min-height:1.4em}
+.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}
+.plan li{padding:6px 0 6px 26px;position:relative;font-size:.95rem}
+.plan li::before{content:"✦";position:absolute;left:0;color:var(--a2)}
+.plan.hot li::before{color:var(--on)}
+.plan.hot .btn{background:var(--on);color:var(--a3);border-color:var(--on)}
+.cta{text-align:center;border:2px solid var(--ink);border-radius:36px;padding:60px 20px;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on)}
+.cta h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;margin-bottom:22px}
+.cta .btn{background:var(--on);color:var(--a3);border-color:var(--on)}
+footer{padding:40px 0;color:var(--mut);font-size:.9rem;text-align:center}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* modal */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,6,24,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;animation:fi .2s}
+.ov[hidden]{display:none}
+@keyframes fi{from{opacity:0}}
+.modal{position:relative;width:min(640px,100%);max-height:92vh;overflow:auto;background:var(--card);border:2px solid var(--ink);border-radius:28px;padding:30px;box-shadow:10px 10px 0 var(--a2);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.88) translateY(20px);opacity:0}}
+.x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-size:1rem;transition:transform .2s}.x:hover{transform:rotate(90deg)}
+.modal h2{font-size:2rem;margin:0 40px 8px 0}
+.modal .sub{color:var(--mut);margin:0 0 18px}
+.fl{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.fl li{padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);transition:transform .15s,border-color .2s}
+.fl li:hover{transform:translateX(6px);border-color:var(--a2)}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:12px;color:var(--mut)}
+input,select{display:block;width:100%;margin-top:5px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:400 1rem Figtree,sans-serif;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 30%,transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--a2);font-weight:600;font-size:.9rem;min-height:1.4em;margin:4px 0 10px}
+.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .3s}.steps i.on{background:linear-gradient(90deg,var(--a1),var(--a2))}
+.sum{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:16px;background:var(--bg);border:1px dashed var(--a1);margin-bottom:16px}
+.sum b{font:800 1.4rem "Bricolage Grotesque",sans-serif}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:9px 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:.9rem;transition:transform .15s}
+.tab:hover{transform:translateY(-3px)}.tab[aria-pressed=true]{background:var(--a3);color:var(--on);border-color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.opt{padding:14px 10px;border-radius:16px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;text-align:center;transition:transform .15s,border-color .2s}
+.opt:hover{transform:scale(1.06);border-color:var(--a2)}.opt[aria-pressed=true]{border-color:var(--a3);box-shadow:0 0 0 3px color-mix(in srgb,var(--a3) 40%,transparent)}
+.cc{height:150px;border-radius:20px;padding:18px;margin-bottom:16px;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on);display:flex;flex-direction:column;justify-content:space-between;font-weight:600;transition:transform .3s}
+.cc:hover{transform:rotate(-2deg) scale(1.03)}
+.cc .n{font:800 1.25rem "Bricolage Grotesque",sans-serif;letter-spacing:.08em}
+.demo-note{font-size:.78rem;color:var(--mut);margin-top:12px;text-align:center}
+.pay{width:100%;margin-top:6px}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--a2);margin:40px auto 16px;animation:spin .8s linear infinite}
+.ok{text-align:center;padding:10px 0}.ok .big{font-size:3.4rem;animation:pop .5s}
+.rcpt{text-align:left;background:var(--bg);border:1px dashed var(--a1);border-radius:16px;padding:14px 18px;margin:18px 0;font-size:.92rem}
+.rcpt div{display:flex;justify-content:space-between;padding:3px 0}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:60;animation:fall 2.4s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rp{border:2px solid var(--ink);border-radius:18px;padding:16px;background:var(--bg);align-self:start}
+.rp h3{font-size:1.2rem}.sw{display:flex;gap:8px}.sw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;transition:transform .15s}.sw button:hover{transform:scale(1.25)}
+.mb{min-height:130px;border:2px dashed var(--line);border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-content:flex-start}
+.mb span{font-size:2rem;cursor:pointer;animation:pop .3s;display:inline-block}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:99px;font-weight:600;z-index:70;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.toast.on{transform:translate(-50%,0)}
+.w{display:inline-block;transition:transform .25s cubic-bezier(.2,1.7,.4,1),color .2s;cursor:default}.w:hover{transform:translateY(-8px) rotate(-6deg) scale(1.18);color:var(--a2)}
+input.v{border-color:#2fbf71}input.b{border-color:var(--a2)}.hint{font-size:.8rem;margin:-6px 0 10px;min-height:1.1em;color:var(--mut)}.hint.g{color:#2fbf71}.hint.r{color:var(--a2)}
+.task{display:flex;gap:12px;align-items:center;cursor:pointer;justify-content:space-between}.task.d span{opacity:.5;text-decoration:line-through}.task small{color:var(--mut)}.opt.lk{opacity:.6}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.demo,.two{grid-template-columns:1fr}.modal{padding:22px}}
+@media (hover:none){.glow{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow"></div><div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#top">NEX<i>ORA</i></a>
+  <div class="row"><a class="btn soft sm" href="#pricing">Pricing</a><button class="btn sm mag" id="navbtn" onclick="signup()">Join free</button></div>
+</nav>
+<header class="hero" id="top">
+  <div>
+    <h1>Your whole online self, <span class="grad">made iconic.</span></h1>
+    <p>Build a resume, write a blog, pin a moodboard and share one link. All in NEXORA, all in your vibe.</p>
+    <div class="row"><button class="btn mag" onclick="signup()">Make my page</button><a class="btn soft mag" href="#features">Explore features</a></div>
+    <div class="chips"><small>Pick a vibe and watch the whole site change:</small>
+      <div class="row" id="themes">
+        <button class="chip" data-t="neon" aria-pressed="false">Neon night</button>
+        <button class="chip" data-t="dream" aria-pressed="false">Dreamcore</button>
+        <button class="chip" data-t="y2k" aria-pressed="false">Y2K</button>
+        <button class="chip" data-t="matcha" aria-pressed="false">Matcha</button>
+      </div></div>
+  </div>
+  <div class="stage" id="stage" aria-label="Preview of a NEXORA resume and blog note">
+    <button class="sticker" onclick="feat(0)" aria-label="Open resume studio">try it<br>live ✨</button>
+    <div class="sheet resume" data-d="14"><div class="av"></div><h3 contenteditable="true" spellcheck="false" aria-label="Edit your name">Aanya Sharma</h3><small>Product designer · building in public</small><div class="bar c"></div><div class="bar"></div><div class="bar s"></div><div class="tags"><b>Figma</b><b>Branding</b><b>Motion</b></div></div>
+    <div class="sheet note" data-d="-22"><h3>Blog: my 5am reset</h3><small>Tap the name on the resume. It’s editable.</small></div>
+  </div>
+</header>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="features"><div class="head rv"><h2>One tab for everything you make.</h2><p>Click any card to see what’s inside and try it.</p></div><div class="board" id="board"></div></section>
+
+<section id="planner"><div class="head rv"><h2>Plan anything. Trips, meetings, exams.</h2><p>Pick a type, say what you’re planning, and get a checklist with dates you can tick off.</p></div>
+<div class="tabs" id="ptype"></div>
+<div class="row"><input id="pg" placeholder="e.g. Goa trip with friends" style="flex:1;min-width:220px;margin:0"><input id="pd" type="date" style="width:auto;margin:0"><button class="btn" onclick="plan()">Plan it</button></div>
+<ul class="fl" id="pout" style="margin-top:18px"></ul>
+<h3 style="margin:34px 0 12px">Connect your tools</h3><div class="opts" id="integ"></div></section>
+<section id="pricing"><div class="head rv"><h2>Start free. Glow up when you’re ready.</h2><p>Choose how you pay. Longer plans cost less each month.</p></div>
+  <div class="bill" id="bill" role="group" aria-label="Billing period">
+    <button data-p="m" aria-pressed="true">Monthly</button>
+    <button data-p="q" aria-pressed="false">Quarterly <span class="save">Save 11%</span></button>
+    <button data-p="y" aria-pressed="false">Yearly <span class="save">Save 33%</span></button></div>
+  <div class="plans">
+    <div class="plan rv"><h3>Free</h3><div class="price">₹0<small> forever</small></div><div class="bn">No card needed</div><ul><li>1 resume and 3 blog posts</li><li>5 starter themes</li><li>NEXORA link-in-bio</li><li>2 moodboards</li></ul><button class="btn soft" onclick="signup()">Start free</button></div>
+    <div class="plan hot rv"><h3>Glow</h3><div class="price" id="p-glow"></div><div class="bn" id="n-glow"></div><ul><li>Unlimited resumes, posts, boards</li><li>40+ premium themes and stickers</li><li>Custom domain, no watermark</li><li>Brand kit and design tools</li></ul><button class="btn" onclick="checkout('glow')">Get Glow</button></div>
+    <div class="plan rv"><h3>Aura</h3><div class="price" id="p-aura"></div><div class="bn" id="n-aura"></div><ul><li>Everything in Glow</li><li>AI co-writer and resume match</li><li>See who views your page</li><li>Early access to new features</li></ul><button class="btn soft" onclick="checkout('aura')">Get Aura</button></div>
+  </div></section>
+<section><div class="cta rv"><h2>Your page is waiting.</h2><button class="btn mag" onclick="signup()">Join NEXORA free</button></div></section>
+<footer>© 2026 NEXORA. Made for people who make things.</footer>
+</div>
+<div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-label="NEXORA"><button class="x" aria-label="Close" onclick="closeM()">✕</button><div id="mb"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),R=document.documentElement;
+const rup=n=>'₹'+n.toLocaleString('en-IN');
+let user=null;try{user=JSON.parse(localStorage.getItem('nx-user')||'null')}catch(e){}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+/* themes */
+const chips=[...document.querySelectorAll('#themes .chip')];
+function setTheme(t){R.setAttribute('data-theme',t);chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.t===t)));try{localStorage.setItem('nx-theme',t)}catch(e){}}
+chips.forEach(c=>c.onclick=()=>{setTheme(c.dataset.t);toast(c.textContent+' vibe on ✨')});
+try{const s=localStorage.getItem('nx-theme');if(s)setTheme(s)}catch(e){}
+/* marquee */
+const words=['resume','blog','moodboard','link-in-bio','stickers','themes','carousels','journal','portfolio','streaks'];
+$('#mq').innerHTML=[...words,...words].map(w=>`<span>${w} ✦</span>`).join('');
+/* features */
+const F=[
+{e:'📄',t:'Resume studio',d:'Aesthetic resumes that still pass the robots.',c:'t1',b:['Drag-and-drop sections','20+ templates, ATS-safe mode','Export to PDF or a live link','Match to a job description (Aura)'],demo:'resume'},
+{e:'✍️',t:'Blog and journal',d:'A calm writing space with cover art and reading time.',c:'',b:['Markdown and rich text','Public, private or link-only posts','Cover art generator','Yearly “wrapped” recap']},
+{e:'📌',t:'Moodboards',d:'Pin images, colours and quotes into collage boards.',c:'t3',b:['Drag, rotate and layer pins','Palette from any photo','Collab boards with friends','Remix public boards'],demo:'mood'},
+{e:'🔗',t:'Link-in-bio page',d:'Socials, resume and latest post on one phone-perfect page.',c:'t2',b:['Music and “now reading” widgets','Custom domain (Glow)','Click analytics (Aura)']},
+{e:'🎨',t:'Canva-style design tools',d:'Posters, stories and carousels with layers.',c:'t4',b:['Sticker packs and grain filters','Brand kit with your colours and fonts','Resize for Reels, Stories, A4','Background remover']},
+{e:'🪄',t:'Aesthetic themes',d:'Dreamcore, Y2K, dark academia, cottagecore and more.',c:'',pro:'Glow',b:['40+ premium themes','Seasonal drops','Create and sell your own']},
+{e:'✨',t:'AI co-writer',d:'Rewrite your bio and polish every bullet.',c:'t3',pro:'Aura',b:['Tone switcher: bold, soft, pro','Job-description match','Caption and hashtag ideas']},
+{e:'🔥',t:'Daily streaks',d:'Make a little every day and unlock badges.',c:'t1',b:['Streak flames and levels','Daily creative prompts','Leaderboards with friends']}];
+$('#board').innerHTML=F.map((f,i)=>`<button class="pin tilt rv ${f.c}" onclick="feat(${i})"><span class="em">${f.e}</span><h3>${f.t} ${f.pro?`<span class="pro">${f.pro}</span>`:''}</h3><p>${f.d}</p><span class="go">Open ➜</span></button>`).join('');
+function openM(h){$('#mb').innerHTML=h;$('#ov').hidden=false;document.body.style.overflow='hidden';const i=$('#mb input,#mb button.btn');i&&i.focus({preventScroll:true})}
+function closeM(){$('#ov').hidden=true;document.body.style.overflow=''}
+$('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function feat(i){const f=F[i];openM(`<h2>${f.e} ${f.t}</h2><p class="sub">${f.d}</p><ul class="fl">${f.b.map(x=>`<li>✦ ${x}</li>`).join('')}</ul>${f.demo==='resume'?resumeDemo():f.demo==='mood'?moodDemo():''}<div class="row"><button class="btn" onclick="signup()">Use it free</button>${f.pro?`<button class="btn soft" onclick="checkout('${f.pro.toLowerCase()}')">Get ${f.pro}</button>`:''}</div>`);if(f.demo==='resume')rp()}
+/* demos */
+let rc='#a78bff';
+function resumeDemo(){return `<h3 style="margin-bottom:10px">Try it live</h3><div class="demo"><div><label>Name<input id="rn" value="Aanya Sharma" oninput="rp()"></label><label>Role<input id="rr" value="Product designer" oninput="rp()"></label><label>Skills, comma separated<input id="rs" value="Figma, Branding, Motion" oninput="rp()"></label><div class="sw">${['#a78bff','#ff6bb5','#c8ff5a','#3fa9ff'].map(c=>`<button style="background:${c}" aria-label="Accent ${c}" onclick="rc='${c}';rp()"></button>`).join('')}</div></div><div class="rp" id="rp"></div></div><br>`}
+function rp(){const s=$('#rs').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);$('#rp').style.borderColor=rc;$('#rp').innerHTML=`<div class="av" style="background:${rc}"></div><h3></h3><small style="color:var(--mut)"></small><div class="bar" style="background:${rc}"></div><div class="bar s"></div><div class="tags">${s.map(()=>'<b style="background:'+rc+'"></b>').join('')}</div>`;$('#rp h3').textContent=$('#rn').value;$('#rp small').textContent=$('#rr').value;$('#rp').querySelectorAll('.tags b').forEach((b,i)=>b.textContent=s[i])}
+function moodDemo(){return `<h3 style="margin-bottom:10px">Pin your vibe (click a pin to remove)</h3><div class="mb" id="mbd"></div><div class="row" style="margin-bottom:18px">${['🌸','🌙','🍒','🎧','🦋','☁️','💿','🕯️'].map(e=>`<button class="chip" onclick="pin('${e}')">${e}</button>`).join('')}</div>`}
+function pin(e){const s=document.createElement('span');s.textContent=e;s.style.transform=`rotate(${Math.random()*40-20}deg)`;s.onclick=()=>s.remove();$('#mbd').append(s)}
+/* pricing */
+const P={glow:{m:149,q:399,y:1199},aura:{m:299,q:799,y:2399}},MO={m:1,q:3,y:12},PN={m:'month',q:'3 months',y:'year'};let per='m';
+function count(el,to){const from=el._v||0;el._v=to;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/450);el.firstChild.nodeValue=rup(Math.round(from+(to-from)*k));k<1&&requestAnimationFrame(f)})(t0)}
+function setBill(p){per=p;document.querySelectorAll('#bill button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));for(const k in P){const e=$('#p-'+k);if(!e.firstChild){e.innerHTML='₹0<small> /month</small>'}count(e,Math.round(P[k][p]/MO[p]));$('#n-'+k).textContent='billed '+rup(P[k][p])+' every '+(p==='m'?'month':PN[p])}}
+document.querySelectorAll('#bill button').forEach(b=>b.onclick=()=>setBill(b.dataset.p));setBill('m');
+/* planner */
+const T={trip:['Set budget and dates','Book tickets','Book stay','Pack essentials','Day-wise itinerary','Share plan with friends','Carry ID and cash'],meet:['Write the agenda','Invite attendees','Prep talking points','Share docs beforehand','Send notes and next steps'],study:['List all topics','Make a weekly timetable','Practice past papers','Revise weak areas','Rest the day before'],event:['Fix date and venue','Make the guest list','Send invites','Plan food and music','Assign roles','Final run-through']};
+const TL={trip:'✈️ Trip',meet:'📅 Meeting',study:'📚 Study',event:'🎉 Event'};let pt='trip',tasks=[],pgoal='';
+function ptabs(){$('#ptype').innerHTML=Object.keys(TL).map(k=>`<button class="tab" aria-pressed="${k===pt}" onclick="pt='${k}';ptabs()">${TL[k]}</button>`).join('')}ptabs();
+function plan(){const g=$('#pg').value.trim();if(g.length<3){toast('Tell me what you’re planning first');return $('#pg').focus()}pgoal=g;const end=$('#pd').value?new Date($('#pd').value):null,n=T[pt].length;
+tasks=T[pt].map((t,i)=>({t,d:0,due:end?new Date(Date.now()+(end-Date.now())*(i+1)/n).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):''}));drawP()}
+function drawP(){$('#pout').innerHTML=`<li style="font-weight:600">${TL[pt]}: ${pgoal.replace(/</g,'&lt;')}</li>`+tasks.map((x,i)=>`<li class="task ${x.d?'d':''}" onclick="tk(${i})"><span>${x.d?'✅':'⬜'} ${x.t}</span><small>${x.due}</small></li>`).join('')+`<li style="background:none;border:0;padding:0"><button class="btn sm" onclick="boost()">✨ AI boost ${unlocked('Glow')?'':'🔒'}</button></li>`}
+function tk(i){tasks[i].d^=1;drawP();if(tasks.every(x=>x.d)){toast('Everything done 🎉');boom()}}
+function boost(){if(!unlocked('Glow')){toast('AI boost unlocks with Glow 🔒');return checkout('glow')}['Ask what could go wrong and add a backup','Block calendar time for the hardest task first','Set a reminder 24 hours before each deadline'].forEach(t=>tasks.push({t:'AI: '+t,d:0,due:''}));drawP();toast('Demo tips added. Live AI needs the backend')}
+function unlocked(n){const p=user&&user.plan;return p==='Aura'||(n==='Glow'&&p==='Glow')}
+function integ(){$('#integ').innerHTML=[['Google Calendar','📆','Glow'],['Google Drive','☁️','Glow'],['Gmail','✉️','Aura'],['ChatGPT','🤖','Aura']].map(([n,e,m])=>{const u=unlocked(m);return `<button class="opt ${u?'':'lk'}" onclick="conn('${n}','${m}')">${e} ${n}${u?'':' 🔒'}<br><small>${m}</small></button>`}).join('')}
+function conn(n,m){if(!unlocked(m)){toast(n+' unlocks with '+m+' 🔒');return checkout(m.toLowerCase())}toast('Backend not connected yet. Deploy it to enable '+n)}
+/* live validation */
+function chk(k){const el=$(k==='e'?'#ce':k==='p'?'#cp':'#u'),h=$('#h'+k);let v=el.value.trim(),ok=false,m='';
+if(k==='e'){const d=(v.split('@')[1]||'').toLowerCase(),fix={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','yahho.com':'yahoo.com','hotmial.com':'hotmail.com'}[d];ok=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)&&!fix;m=!v?'':fix?'Did you mean '+v.split('@')[0]+'@'+fix+'?':ok?'Email looks good ✓ (we verify it with a code)':'Check the email format'}
+if(k==='p'){v=el.value=v.replace(/\D/g,'').slice(0,10);ok=/^[6-9]\d{9}$/.test(v);m=!v?'':ok?'Number looks good ✓ (we verify it with an OTP)':v.length<10?v.length+'/10 digits, must start with 6 to 9':'Must start with 6, 7, 8 or 9'}
+if(k==='u'){ok=/^[\w.\-]{2,}@[a-z]{2,}$/i.test(v);const H=['okaxis','okhdfcbank','okicici','oksbi','ybl','ibl','axl','paytm','upi','apl','sbi','icici','hdfcbank','axisbank','kotak','pnb'],hd=(v.split('@')[1]||'').toLowerCase();m=!v?'':!ok?'Format should be name@bank':H.includes(hd)?'UPI ID looks valid ✓ (your bank confirms it at payment)':'Unusual handle “@'+hd+'”. Double-check it'}
+el.className=!v?'':ok?'v':'b';h.className='hint '+(!v?'':ok?'g':'r');h.textContent=m}
+const MERCHANT='yourname@upi';
+function mkqr(){const el=$('#qr');if(!el||!window.QRCode)return;el.innerHTML='';new QRCode(el,{text:`upi://pay?pa=${MERCHANT}&pn=NEXORA&am=${S.total}&cu=INR&tn=NEXORA%20${S.label}`,width:180,height:180})}
+/* signup */
+function signup(){if(user)return toast('You’re already in, '+user.name+' 💜');openM(`<h2>Join NEXORA free</h2><p class="sub">Takes ten seconds. Your page goes live right after.</p><label>Your name<input id="sn" autocomplete="name"></label><label>Email<input id="se" type="email" autocomplete="email"></label><div class="err" id="er"></div><button class="btn pay" onclick="doSignup()">Create my page</button>`)}
+function doSignup(){const n=$('#sn').value.trim(),e=$('#se').value.trim();if(n.length<2||!/^\S+@\S+\.\S+$/.test(e))return fail('Enter your name and a valid email.');user={name:n,email:e};try{localStorage.setItem('nx-user',JSON.stringify(user))}catch(x){}navUser();closeM();toast('Welcome, '+n.split(' ')[0]+'! 🎉');boom()}
+function navUser(){if(user)$('#navbtn').textContent='Hi, '+user.name.split(' ')[0]+(user.plan?' · '+user.plan:'');integ()}navUser();
+function fail(m){const e=$('#er');e.textContent=m;const md=document.querySelector('.modal');md.classList.remove('shake');void md.offsetWidth;md.classList.add('shake')}
+/* checkout */
+let S={};
+function checkout(plan){S={plan,per,method:'upi',pick:'',name:user?user.name:'',email:user?user.email:'',phone:''};S.total=P[plan][per];S.label=plan[0].toUpperCase()+plan.slice(1);step1()}
+const steps=n=>`<div class="steps">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const sumbox=()=>`<div class="sum"><div>${S.label} plan<br><small style="color:var(--mut)">every ${S.per==='m'?'month':PN[S.per]}, cancel anytime</small></div><b>${rup(S.total)}</b></div>`;
+function step1(){openM(`${steps(1)}<h2>Almost there ✨</h2><p class="sub">Tell us who’s joining.</p>${sumbox()}<label>Full name<input id="cn" value="${S.name}" autocomplete="name"></label><label>Email<input id="ce" type="email" value="${S.email}" autocomplete="email" oninput="chk('e')"></label><div class="hint" id="he"></div><label>Mobile number<input id="cp" inputmode="numeric" maxlength="10" value="${S.phone}" autocomplete="tel" oninput="chk('p')"></label><div class="hint" id="hp"></div><div class="err" id="er"></div><button class="btn pay" onclick="to2()">Continue to payment</button>`)}
+function to2(){S.name=$('#cn').value.trim();S.email=$('#ce').value.trim();S.phone=$('#cp').value.trim();if(S.name.length<2)return fail('Enter your full name.');if(!/^\S+@\S+\.\S+$/.test(S.email))return fail('Enter a valid email.');if(!/^[6-9]\d{9}$/.test(S.phone))return fail('Enter a 10-digit Indian mobile number.');step2()}
+const M={upi:'UPI',card:'Credit / Debit card',qr:'Scan QR',net:'Net banking',wal:'Wallets'};
+function step2(){openM(`${steps(2)}<h2>Pick how to pay</h2>${sumbox()}<div class="tabs" role="group">${Object.keys(M).map(k=>`<button class="tab" aria-pressed="${k===S.method}" onclick="S.method='${k}';S.pick='';step2()">${M[k]}</button>`).join('')}</div>${pane()}<div class="err" id="er"></div><button class="btn pay" onclick="pay()">Pay ${rup(S.total)}</button><p class="demo-note">🔒 Demo checkout: no real payment is taken, so please don’t enter real card details.</p>`);if(S.method==='card')cardBind();if(S.method==='qr')mkqr()}
+const optb=(list)=>`<div class="opts">${list.map(x=>`<button class="opt" aria-pressed="${S.pick===x}" onclick="S.pick='${x}';document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o.textContent==='${x}'))">${x}</button>`).join('')}</div>`;
+function pane(){
+if(S.method==='qr')return `<div style="text-align:center;margin-bottom:12px"><div id="qr" style="display:inline-block;padding:12px;background:#fff;border-radius:16px"></div><p class="sub" style="margin:10px 0 0">Scan with any UPI app and pay ${rup(S.total)}</p></div>`;
+if(S.method==='upi')return `${optb(['GPay','PhonePe','Paytm','BHIM'])}<label>UPI ID<input id="u" placeholder="yourname@okaxis" autocomplete="off" oninput="chk('u')"></label><div class="hint" id="hu"></div>`;
+if(S.method==='card')return `<div class="cc"><div id="cb">Card</div><div class="n" id="cnum">•••• •••• •••• ••••</div><div class="row" style="justify-content:space-between"><span id="cnm">YOUR NAME</span><span id="cex">MM/YY</span></div></div><label>Card number<input id="n" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19"></label><label>Name on card<input id="nm" placeholder="As printed on card"></label><div class="two"><label>Expiry<input id="ex" inputmode="numeric" placeholder="MM/YY" maxlength="5"></label><label>CVV<input id="cv" type="password" inputmode="numeric" placeholder="•••" maxlength="3"></label></div>`;
+if(S.method==='net')return optb(['SBI','HDFC','ICICI','Axis','Kotak','PNB']);
+return optb(['Paytm Wallet','Amazon Pay','MobiKwik','PhonePe Wallet'])}
+function cardBind(){const n=$('#n'),ex=$('#ex'),nm=$('#nm');n.oninput=()=>{n.value=n.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();$('#cnum').textContent=n.value||'•••• •••• •••• ••••';const d=n.value[0];$('#cb').textContent=d==='4'?'Visa':d==='5'?'Mastercard':d==='6'||d==='8'?'RuPay':'Card'};ex.oninput=()=>{let v=ex.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);ex.value=v;$('#cex').textContent=v||'MM/YY'};nm.oninput=()=>$('#cnm').textContent=nm.value.toUpperCase()||'YOUR NAME'}
+function pay(){let how=M[S.method];
+if(S.method==='qr'){how='UPI QR'}else if(S.method==='upi'){if(!S.pick)return fail('Choose a UPI app.');if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test($('#u').value.trim()))return fail('Enter a valid UPI ID like name@okaxis.');how='UPI · '+S.pick}
+else if(S.method==='card'){const n=$('#n').value.replace(/\s/g,''),ex=$('#ex').value,m=+ex.slice(0,2);if(n.length!==16)return fail('Card number must be 16 digits.');if($('#nm').value.trim().length<2)return fail('Enter the name on the card.');if(!/^\d\d\/\d\d$/.test(ex)||m<1||m>12)return fail('Enter expiry as MM/YY.');if(!/^\d{3}$/.test($('#cv').value))return fail('Enter the 3-digit CVV.');how='Card ending '+n.slice(-4)}
+else{if(!S.pick)return fail('Choose an option to continue.');how=M[S.method]+' · '+S.pick}
+S.how=how;openM(`${steps(3)}<div class="ok"><div class="spin"></div><h2 style="margin:0">Confirming payment…</h2><p class="sub">Please don’t close this window.</p></div>`);setTimeout(done,1900)}
+function done(){const id='NX'+Math.random().toString(36).slice(2,8).toUpperCase(),d=new Date();d.setMonth(d.getMonth()+MO[S.per]);user={name:S.name,email:S.email,plan:S.label};try{localStorage.setItem('nx-user',JSON.stringify(user))}catch(e){}navUser();
+openM(`${steps(3)}<div class="ok"><div class="big">🎉</div><h2 style="margin:0 0 6px">You’re on ${S.label}, ${S.name.split(' ')[0]}!</h2><p class="sub">A receipt is on its way to ${S.email}.</p><div class="rcpt"><div><span>Order</span><b>${id}</b></div><div><span>Plan</span><b>${S.label} · ${S.per==='m'?'Monthly':S.per==='q'?'Quarterly':'Yearly'}</b></div><div><span>Paid via</span><b>${S.how}</b></div><div><span>Amount</span><b>${rup(S.total)}</b></div><div><span>Renews on</span><b>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</b></div></div><button class="btn pay" onclick="closeM()">Start creating</button></div>`);boom()}
+function boom(){const c=['#a78bff','#ff6bb5','#c8ff5a','#ffe066','#3fa9ff'];for(let i=0;i<44;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${c[i%5]};animation-delay:${Math.random()*.6}s;border-radius:${i%2?'50%':'2px'}`;document.body.append(e);setTimeout(()=>e.remove(),3200)}}
+/* hover magic: cursor glow, tilt, magnetic buttons, parallax, reveal */
+document.querySelectorAll('.head h2,.head p,.cta h2,.hero p').forEach(el=>{el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')});
+const g=$('#glow');addEventListener('pointermove',e=>{g.style.transform=`translate(${e.clientX-260}px,${e.clientY-260}px)`});
+document.querySelectorAll('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateX(${-y*10}deg) rotateY(${x*10}deg) translateY(-6px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+document.querySelectorAll('.mag').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+const st=$('#stage');st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.querySelectorAll('.sheet').forEach(s=>{const d=+s.dataset.d;s.style.transform=`rotate(${d/5-3+x*6}deg) translate(${x*d}px,${y*d}px)`})});
+st.querySelectorAll('.sheet').forEach(s=>s.style.transform=`rotate(${s.dataset.d/5-3}deg)`);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in');t.style.transitionDelay=''},1100)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+</script>
+</body>
+</html>
