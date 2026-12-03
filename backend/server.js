@@ -3,9 +3,10 @@ import rateLimit from 'express-rate-limit';import pg from 'pg';import jwt from '
 import nodemailer from 'nodemailer';import Razorpay from 'razorpay';import {google} from 'googleapis';
 const E=process.env,db=new pg.Pool({connectionString:E.DATABASE_URL}),app=express();
 const rz=new Razorpay({key_id:E.RAZORPAY_KEY_ID,key_secret:E.RAZORPAY_KEY_SECRET});
-const mail=nodemailer.createTransport(E.SMTP_URL);
+const mail=E.SMTP_URL?nodemailer.createTransport(E.SMTP_URL):null;
 const PRICE={glow:{m:149,q:399,y:1199},aura:{m:299,q:799,y:2399}},MONTHS={m:1,q:3,y:12}; // prices live ONLY on the server
 app.use(helmet());app.use(cors({origin:E.FRONTEND_URL}));
+app.get('/api/health',async(q,s)=>{try{await db.query('select 1');s.json({ok:true,db:'connected'})}catch(e){s.status(500).json({ok:false,db:'down'})}});
 // webhook needs the raw body for signature check, so it is registered before express.json()
 app.post('/api/webhook/razorpay',express.raw({type:'*/*'}),async(req,res)=>{
   const sig=crypto.createHmac('sha256',E.RAZORPAY_WEBHOOK_SECRET).update(req.body).digest('hex');
@@ -25,7 +26,7 @@ const need=min=>async(req,res,next)=>{const p=await sub(req.uid),rank={glow:1,au
 // ---- OTP verification for email + phone ----
 async function sendOtp(target,kind){const code=String(crypto.randomInt(100000,999999));
   await db.query('insert into otps(target,code_hash,expires_at) values($1,$2,now()+interval \'10 minutes\')',[target,crypto.createHash('sha256').update(code).digest('hex')]);
-  if(kind==='email')await mail.sendMail({to:target,subject:'Your NEXORA code',text:`Your code is ${code}. It expires in 10 minutes.`});
+  if(kind==='email'&&mail)await mail.sendMail({to:target,subject:'Your NEXORA code',text:`Your code is ${code}. It expires in 10 minutes.`});
   else console.log('TODO: send SMS via MSG91/Twilio to',target,code)} // plug your SMS provider here (DLT-registered template for India)
 app.post('/api/otp/send',otpLimit,async(req,res)=>{const {target,kind}=req.body;
   const ok=kind==='email'?/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(target):/^[6-9]\d{9}$/.test(target);
